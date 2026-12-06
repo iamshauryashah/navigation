@@ -43,7 +43,7 @@
   // Shared catalog: edit only here to update every participating website.
   const apps = [
     { key: "landing", name: "Shaurya's Websites", icon: "✨", url: "https://www.shauryaswebsites.com/" },
-    { key: "midterm", name: "Midterm-UJ", icon: "🎓", url: "https://midterm-uj.shauryaswebsites.com/" },
+    { key: "midterm", name: "May the Best Win", icon: "🗳️", url: "https://midterm-uj.shauryaswebsites.com/" },
     { key: "gerry", name: "Gerry the Salamander", icon: "🦎", url: "https://gerry.shauryaswebsites.com/" },
     { key: "race", name: "Race to Whitehouse", icon: "🏁", url: "https://race.shauryaswebsites.com/" },
     { key: "about", name: "About Me", icon: "👋", url: "https://hello.shauryaswebsites.com/" },
