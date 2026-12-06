@@ -42,7 +42,11 @@ export default {
       headers.set("Allow", "GET, HEAD, OPTIONS");
       return new Response("Method not allowed", { status: 405, headers });
     }
-    const asset = await env.ASSETS.fetch(new Request(new URL("/launcher.js", url), request));
+    // Do not forward browser Origin/Referer/Sec-Fetch headers into the asset binding.
+    // They describe a cross-origin page load, not an internal static-asset lookup.
+    // Reusing the external Request can cause 403 responses in some browsers.
+    const assetRequest = new Request(new URL("/launcher.js", url), { method: "GET" });
+    const asset = await env.ASSETS.fetch(assetRequest);
     if (!asset.ok) return new Response("Launcher unavailable", { status: asset.status, headers });
     headers.set("Content-Type", "text/javascript; charset=utf-8");
     headers.set("Cache-Control", "no-store, max-age=0");
