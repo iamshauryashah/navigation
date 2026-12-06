@@ -3,11 +3,13 @@ on:
   push:
     paths:
       - 'public/launcher.js'
+      - 'worker.js'
       - 'tests/**'
       - '.github/workflows/placement-tests.yml'
   pull_request:
     paths:
       - 'public/launcher.js'
+      - 'worker.js'
       - 'tests/**'
 jobs:
   placement:
@@ -18,4 +20,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check public/launcher.js
-      - run: node --test tests/placement.test.cjs
+      - run: node --check worker.js
+      - run: node --test tests/*.test.cjs
