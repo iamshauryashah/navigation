@@ -49,9 +49,10 @@
     { key: "about", name: "About Me", icon: "👋", url: "https://hello.shauryaswebsites.com/" },
     { key: "qed", name: "QED Project", icon: "🧩", url: "https://qed.shauryaswebsites.com/" },
     { key: "road-to-270", name: "Road to 270", icon: "🗳️", url: "https://presidentialsim.shauryaswebsites.com/" },
-    { key: "soccer-sim", name: "Soccer Sim", icon: "⚽", url: "https://soccersim.shauryaswebsites.com/" },
+    { key: "soccer-sim", name: "League Lab", icon: "⚽", url: "https://soccersim.shauryaswebsites.com/" },
     { key: "army", name: "Battleground", icon: "🛡️", url: "https://army.shauryaswebsites.com/" },
-    { key: "touchline", name: "Soccer Manager", icon: "📋", url: "https://soccermanager.shauryaswebsites.com/" },
+    { key: "touchline", name: "Touchline · Soccer Manager", icon: "T•", url: "https://soccermanager.shauryaswebsites.com/" },
+    { key: "conquest", name: "Conquest", icon: "🏰", url: "https://conquest.shauryaswebsites.com/" },
     { key: "message-board", name: "Messages", icon: "💬", url: "https://secret.shauryaswebsites.com/" },
     { key: "admin", name: "Admin Dashboard", icon: "🎛️", url: "https://auth.shauryaswebsites.com/admin" }
   ];
@@ -196,6 +197,7 @@
          .app:hover, .app:focus-visible { background:var(--nav-hover);border-color:var(--nav-accent); }
         .home-tag { display:inline-block;padding:2px 9px;border-radius:999px;background:var(--nav-tag-bg);color:var(--nav-text);font-size:11px;font-weight:650;line-height:1.3; }
         .emoji { display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--nav-emoji);font-size:27px; }
+        .emoji.touchline-brand { background:#112e26; color:#d9ef86; font-family:'DM Sans',sans-serif; font-weight:800; font-size:24px; letter-spacing:-3px; }
         .name { font-size:12px;font-weight:650;line-height:1.3;overflow-wrap:anywhere; }
         @media (max-width: 480px) { .panel { padding:15px; } .app { min-height:99px; } }
         @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
@@ -317,7 +319,7 @@
         a.setAttribute("aria-current", "page");
       }
       const emoji = document.createElement("span");
-      emoji.className = "emoji";
+      emoji.className = app.key === "touchline" ? "emoji touchline-brand" : "emoji";
       emoji.textContent = app.icon;
       emoji.setAttribute("aria-hidden", "true");
       const name = document.createElement("span");
