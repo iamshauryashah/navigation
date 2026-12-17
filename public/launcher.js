@@ -129,8 +129,6 @@
 
   function mount() {
     if (document.getElementById("shaurya-app-launcher")) return;
-    const slot = document.getElementById("shaurya-utilities");
-    const docked = !!slot;
     const host = document.createElement("div");
     host.id = "shaurya-app-launcher";
     const { mode, accent } = appearance();
@@ -154,7 +152,6 @@
           --nav-trigger: rgba(23,31,51,.58); --nav-emoji: rgba(47,57,83,.40);
           --nav-tag-bg: rgba(196,181,253,.16);
         }
-        :host([data-docked]) { position: absolute; top: 0; right: 0; left: auto; bottom: auto; }
         :host([data-theme="light"]) {
           color-scheme: light;
           --nav-panel: rgba(255,255,255,.38); --nav-edge: rgba(29,36,51,.24);
@@ -374,12 +371,10 @@
     window.addEventListener("shaurya:auth-changed", refreshAccess);
     void refreshAccess();
 
-    if (docked) host.dataset.docked = "";
     let chosen = null;
     let lastPosition = null;
     let pending = false;
     const place = () => {
-      if (docked) return; // The host reserves a stable layout slot.
       if (!panel.hidden) return; // Never move the button while the user is interacting with the menu.
       const candidates = positions(window.innerWidth, window.innerHeight);
       const next = choosePlacement(candidates, visibleObstacles(host), chosen);
@@ -423,7 +418,7 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !panel.hidden) { setOpen(false); trigger.focus(); }
     });
-    (slot || document.body).append(host);
+    document.body.append(host);
     place();
     window.addEventListener("resize", schedulePlacement, { passive: true });
     window.addEventListener("scroll", schedulePlacement, { passive: true, capture: true });
