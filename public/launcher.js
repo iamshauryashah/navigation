@@ -52,6 +52,7 @@
     { key: "soccer-sim", name: "Soccer Sim", icon: "⚽", url: "https://soccersim.shauryaswebsites.com/" },
     { key: "army", name: "Army Game", icon: "🛡️", url: "https://army.shauryaswebsites.com/" },
     { key: "touchline", name: "Soccer Manager", icon: "📋", url: "https://soccermanager.shauryaswebsites.com/" },
+    { key: "message-board", name: "Messages", icon: "💬", url: "https://secret.shauryaswebsites.com/" },
     { key: "admin", name: "Admin Dashboard", icon: "🎛️", url: "https://auth.shauryaswebsites.com/admin" }
   ];
 
