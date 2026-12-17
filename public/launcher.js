@@ -43,12 +43,12 @@
   // Shared catalog: edit only here to update every participating website.
   const apps = [
     { key: "landing", name: "Shaurya's Websites", icon: "✨", url: "https://www.shauryaswebsites.com/" },
-    { key: "midterm", name: "May the Best Win", icon: "🗳️", url: "https://midterm-uj.shauryaswebsites.com/" },
+    { key: "midterm", name: "May the Best Win", icon: "🏛️", url: "https://midterm-uj.shauryaswebsites.com/" },
     { key: "gerry", name: "Gerry the Salamander", icon: "🦎", url: "https://gerry.shauryaswebsites.com/" },
     { key: "race", name: "Race to Whitehouse", icon: "🏁", url: "https://race.shauryaswebsites.com/" },
     { key: "about", name: "About Me", icon: "👋", url: "https://hello.shauryaswebsites.com/" },
     { key: "qed", name: "QED Project", icon: "🧩", url: "https://qed.shauryaswebsites.com/" },
-    { key: "road-to-270", name: "Road to 270", icon: "🗳️", url: "https://presidentialsim.shauryaswebsites.com/" },
+    { key: "road-to-270", name: "Road to 270", icon: "🇺🇸", url: "https://presidentialsim.shauryaswebsites.com/" },
     { key: "soccer-sim", name: "League Lab", icon: "⚽", url: "https://soccersim.shauryaswebsites.com/" },
     { key: "army", name: "Battleground", icon: "🛡️", url: "https://army.shauryaswebsites.com/" },
     { key: "touchline", name: "Touchline · Soccer Manager", icon: "T•", url: "https://soccermanager.shauryaswebsites.com/" },
@@ -198,6 +198,9 @@
         .home-tag { display:inline-block;padding:2px 9px;border-radius:999px;background:var(--nav-tag-bg);color:var(--nav-text);font-size:11px;font-weight:650;line-height:1.3; }
         .emoji { display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--nav-emoji);font-size:27px; }
         .emoji.touchline-brand { background:#112e26; color:#d9ef86; font-family:'DM Sans',sans-serif; font-weight:800; font-size:24px; letter-spacing:-3px; }
+        .emoji.election-flag { background:#142b56; font-size:30px; }
+        .emoji.election-house { background:#142b56; }
+        .emoji.election-house svg { width:100%;height:100%;display:block; }
         .name { font-size:12px;font-weight:650;line-height:1.3;overflow-wrap:anywhere; }
         @media (max-width: 480px) { .panel { padding:15px; } .app { min-height:99px; } }
         @media (prefers-reduced-motion:reduce) { .app { transition:none; } }
@@ -319,8 +322,13 @@
         a.setAttribute("aria-current", "page");
       }
       const emoji = document.createElement("span");
-      emoji.className = app.key === "touchline" ? "emoji touchline-brand" : "emoji";
-      emoji.textContent = app.icon;
+      emoji.className = app.key === "touchline" ? "emoji touchline-brand" : app.key === "road-to-270" ? "emoji election-flag" : app.key === "midterm" ? "emoji election-house" : "emoji";
+      if (app.key === "midterm") {
+        // Same approved White House mark as the Landing Page tile.
+        emoji.innerHTML = "<svg class=\"election-house-mark\" viewBox=\"0 0 80 80\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"80\" height=\"80\" rx=\"15\" fill=\"#142b56\"/><path d=\"M13 37 40 22 67 37Z\" fill=\"#f7f8ff\"/><rect x=\"17\" y=\"37\" width=\"46\" height=\"24\" fill=\"#f7f8ff\"/><path d=\"M22 39v20M31 39v20M49 39v20M58 39v20\" stroke=\"#142b56\" stroke-width=\"4\"/><path d=\"M11 62h58\" stroke=\"#f7f8ff\" stroke-width=\"5\"/><path d=\"M40 20v-9\" stroke=\"#f7f8ff\" stroke-width=\"2\"/><path d=\"M41 11h12l-3 3 3 3H41Z\" fill=\"#d85a59\"/><path d=\"m40 51 4.5 8.7 9.8 1.4-7.1 6.7 1.8 9.5-9-4.8-9 4.8 1.8-9.5-7.1-6.7 9.8-1.4Z\" fill=\"#e5c37d\" stroke=\"#f8f8ff\" stroke-width=\"1.5\"/><path d=\"M40 56v15l-6 3 1-7-5-4 7-1Z\" fill=\"#cd444b\"/><path d=\"M40 56v15l6 3-1-7 5-4-7-1Z\" fill=\"#4384c8\"/></svg>";
+      } else {
+        emoji.textContent = app.icon;
+      }
       emoji.setAttribute("aria-hidden", "true");
       const name = document.createElement("span");
       name.className = "name";
