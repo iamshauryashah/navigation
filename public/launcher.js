@@ -53,6 +53,7 @@
     { key: "army", name: "Battleground", icon: "🛡️", url: "https://army.shauryaswebsites.com/" },
     { key: "touchline", name: "Touchline · Soccer Manager", icon: "T•", url: "https://soccermanager.shauryaswebsites.com/" },
     { key: "conquest", name: "Conquest", icon: "🏰", url: "https://conquest.shauryaswebsites.com/" },
+    { key: "naval-battle", name: "Bluewater Fleet Command", icon: "⚓", url: "https://seas.shauryaswebsites.com/" },
     { key: "message-board", name: "Messages", icon: "💬", url: "https://secret.shauryaswebsites.com/" },
     { key: "admin", name: "Admin Dashboard", icon: "🎛️", url: "https://auth.shauryaswebsites.com/admin" }
   ];
